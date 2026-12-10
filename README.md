@@ -10,6 +10,7 @@ Device-side runtime and tooling for debugging Pimoroni Badgeware badges (Tufty 2
 | `device/python/` | Shared Python runtime frozen into each board: `ide` facade, file and ROM helpers, IDE sessions, debugger, `_boot.py` |
 | `tools/bundle.py` | Builds a firmware debug bundle from a board's firmware repo |
 | `tools/fsclient.py` | Command line client and hardware test suite for the aux channel's `fs` and `app` roles |
+| `tools/mcpserver.py` | MCP server on stdio for AI agents: file sync, run and stop, breakpoints, stepping, variables, screenshots, heap and GC counters |
 | `docs/` | [Protocol and design rationale](docs/protocol.md), [device runtime and board hooks](docs/runtime.md), [bundle format](docs/bundle.md) |
 | `tests/` | Off-hardware tests |
 | `ci/` | Lint configuration and CI helpers |
@@ -38,6 +39,18 @@ python3 tools/fsclient.py test
 ```
 
 `fsclient.py test` writes to `/.fstest` on a connected badge and removes it afterwards.
+
+### MCP server
+
+`tools/mcpserver.py` lets an MCP client such as Claude Code drive a badge over the debug port, with the same protocol as the IDE. It finds the badge's debug and REPL ports itself, or takes `--port` and `--repl`. Close the IDE first, since both want the debug port.
+
+```sh
+claude mcp add badgeware -- uv run /path/to/badgeware-debug/tools/mcpserver.py
+```
+
+`uv run` installs its one dependency, pyserial, from the script's header. Without uv, `pip install -r tools/requirements.txt` and run it with `python3`.
+
+Tools take badge paths. `upload` copies local files across, skipping identical ones, and with `delete` mirrors a folder; `download` copies them back. `run` starts an app (with `debug` it pauses at breakpoints and uncaught exceptions), and tool results include the app's console output.
 
 ## Tests
 

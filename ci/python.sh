@@ -3,7 +3,7 @@ SCRIPT_PATH=$(dirname "$SCRIPT_PATH")
 SCRIPT_PATH=$(realpath "$SCRIPT_PATH")
 
 function qa_prepare_all {
-    pip install ruff
+    pip install ruff -r "$SCRIPT_PATH/../tools/requirements.txt"
 }
 
 function qa_check {
