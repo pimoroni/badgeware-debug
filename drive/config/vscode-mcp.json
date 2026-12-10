@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "badgeware": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "${workspaceFolder}/badgeware/mcpserver.py"]
+    }
+  }
+}

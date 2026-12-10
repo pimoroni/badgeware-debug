@@ -7,11 +7,14 @@ Device-side runtime and tooling for debugging Pimoroni Badgeware badges (Tufty 2
 | Path | Contents |
 |---|---|
 | `device/cdcaux/` | `cdcaux` C module: the second USB CDC interface, file and app roles, guarded block device |
+| `device/drive/` | `drive` C module: the read-only USB drive with onboarding files, a starter project and the MCP server |
 | `device/python/` | Shared Python runtime frozen into each board: `ide` facade, file and ROM helpers, IDE sessions, debugger, `_boot.py` |
+| `drive/` | What goes on the drive, generated stubs and API docs for each board |
 | `tools/bundle.py` | Builds a firmware debug bundle from a board's firmware repo |
 | `tools/fsclient.py` | Command line client and hardware test suite for the aux channel's `fs` and `app` roles |
+| `tools/drive.py`, `tools/stubs.py` | Stage the drive's files from its manifest; generate stubs and API docs from the IDE's completions |
 | `tools/mcpserver.py` | MCP server on stdio for AI agents: file sync, run and stop, breakpoints, stepping, variables, screenshots, heap and GC counters |
-| `docs/` | [Protocol and design rationale](docs/protocol.md), [device runtime and board hooks](docs/runtime.md), [bundle format](docs/bundle.md) |
+| `docs/` | [Protocol and design rationale](docs/protocol.md), [device runtime and board hooks](docs/runtime.md), [bundle format](docs/bundle.md), [onboarding drive](docs/drive.md) |
 | `tests/` | Off-hardware tests |
 | `ci/` | Lint configuration and CI helpers |
 

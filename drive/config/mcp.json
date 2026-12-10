@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "badgeware": {
+      "command": "uv",
+      "args": ["run", "badgeware/mcpserver.py"]
+    }
+  }
+}

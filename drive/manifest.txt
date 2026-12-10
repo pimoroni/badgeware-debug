@@ -1,0 +1,12 @@
+index.html                      index.html
+README.txt                      README.txt
+AGENTS.md                       AGENTS.md
+pyrightconfig.json              config/pyrightconfig.json
+.mcp.json                       config/mcp.json
+.vscode/mcp.json                config/vscode-mcp.json
+badgeware/mcpserver.py          ../tools/mcpserver.py
+badgeware/requirements.txt      ../tools/requirements.txt
+badgeware/docs/primer.md        docs/primer.md
+badgeware/docs/api.md           boards/$(BOARD)/api.md
+badgeware/stubs/                boards/$(BOARD)/stubs/
+apps/                           examples/$(BOARD)/
