@@ -8,6 +8,7 @@
 #include "py/runtime.h"
 #include "py/mperrno.h"
 #include "py/mpstate.h"
+#include "py/mphal.h"
 #include "pico.h"
 #include "hardware/regs/addressmap.h"
 #if MICROPY_HW_ENABLE_PSRAM
@@ -89,6 +90,21 @@ static void mem_read(mp_obj_t request, mp_obj_t id) {
     cdcaux_reply_send(&reply, (const uint8_t *)(uintptr_t)address, (size_t)length);
 }
 
+#if MICROPY_GC_ALLOC_COUNTERS
+static void mem_gc(mp_obj_t id) {
+    mp_gc_counters_t counters = MP_STATE_MEM(gc_counters);
+    cdcaux_reply_t reply;
+    cdcaux_reply_begin(&reply, "mem.gc", id);
+    mp_printf(&reply.print, ", \"block\": %u, \"ticks_us\": %u, \"allocs\": %u, \"alloc_blocks\": %u, \"alloc_failures\": %u, \"frees\": %u, \"free_blocks\": %u, \"reallocs\": %u, \"collections\": %u, \"swept\": %u, \"collect_us\": %u, \"collect_us_max\": %u",
+        (unsigned int)MICROPY_BYTES_PER_GC_BLOCK, (unsigned int)mp_hal_ticks_us(),
+        (unsigned int)counters.allocs, (unsigned int)counters.alloc_blocks, (unsigned int)counters.alloc_failures,
+        (unsigned int)counters.frees, (unsigned int)counters.free_blocks, (unsigned int)counters.reallocs,
+        (unsigned int)counters.collections, (unsigned int)counters.swept,
+        (unsigned int)counters.collect_us, (unsigned int)counters.collect_us_max);
+    cdcaux_reply_send(&reply, NULL, 0);
+}
+#endif
+
 static bool mem_dispatch(const char *cmd, mp_obj_t request, mp_obj_t id, const uint8_t *payload, size_t payload_len) {
     (void)payload;
     (void)payload_len;
@@ -96,6 +112,10 @@ static bool mem_dispatch(const char *cmd, mp_obj_t request, mp_obj_t id, const u
         mem_heap(id);
     } else if (strcmp(cmd, "mem.read") == 0) {
         mem_read(request, id);
+    #if MICROPY_GC_ALLOC_COUNTERS
+    } else if (strcmp(cmd, "mem.gc") == 0) {
+        mem_gc(id);
+    #endif
     } else {
         return false;
     }

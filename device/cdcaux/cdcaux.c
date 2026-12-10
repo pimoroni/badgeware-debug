@@ -34,12 +34,18 @@
 #define CDCAUX_FILESYSTEM_BASE (XIP_BASE + PICO_FLASH_SIZE_BYTES - MICROPY_HW_FLASH_STORAGE_BYTES)
 #define CDCAUX_ROMFS_BASE (CDCAUX_FILESYSTEM_BASE - MICROPY_HW_ROMFS_BYTES)
 
+#if MICROPY_GC_ALLOC_COUNTERS
+#define CDCAUX_FEATURE_GC ", \"gc\""
+#else
+#define CDCAUX_FEATURE_GC ""
+#endif
+
 static size_t cdcaux_send(const uint8_t *data, size_t len);
 
 static const char cdcaux_ident[] =
     "{\"ident\": \"badgeware-ide\", \"protocol\": " CDCAUX_PROTOCOL_VERSION
     ", \"model\": \"" BADGEWARE_MODEL "\", \"version\": \"" BADGEWARE_VERSION "\", \"board\": \"" MICROPY_HW_BOARD_NAME
-    "\", \"firmware\": \"" MICROPY_GIT_TAG "\", \"features\": [\"repl\", \"debug\", \"littlefs\", \"fs\", \"app\", \"bootloader\", \"mem\"]";
+    "\", \"firmware\": \"" MICROPY_GIT_TAG "\", \"features\": [\"repl\", \"debug\", \"littlefs\", \"fs\", \"app\", \"bootloader\", \"mem\"" CDCAUX_FEATURE_GC "]";
 
 // Sends the ident line, ending with the flash layout. Only the layout is
 // formatted, on the stack, to keep the ident out of .bss.
